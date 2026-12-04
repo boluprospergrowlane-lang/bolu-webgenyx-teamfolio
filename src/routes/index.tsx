@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { buildWhatsAppEnquiryLink } from "@/lib/whatsapp";
 import {
   ArrowDown,
   ArrowRight,
@@ -602,7 +601,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
   );
 }
 
-function ContactForm({
+export function ContactForm({
   service,
   onServiceChange,
 }: {
@@ -628,25 +627,10 @@ function ContactForm({
       setStatus({ kind: "error", text: "Please enter a valid email address." });
       return;
     }
-    const link = buildWhatsAppEnquiryLink({
-      name,
-      email,
-      business,
-      website: String(data.get("websiteUrl") ?? "").trim(),
-      service,
-      budget: String(data.get("projectBudget") ?? "").trim(),
-      description,
-    });
-    // window.open returns null when "noopener" is passed, so clear opener manually.
-    const opened = window.open(link, "_blank");
-    if (opened) opened.opener = null;
-    else window.location.href = link;
     setStatus({
-      kind: "success",
-      text: `Thank you, ${name}. WhatsApp is opening with your project details — just tap send.`,
+      kind: "error",
+      text: "Message sending is currently unavailable. Your message has not been sent.",
     });
-    form.reset();
-    onServiceChange("");
   };
 
   return (
