@@ -17,7 +17,6 @@ export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
   { href: "#work", label: "Our work" },
-  { href: "#team", label: "Team" },
 ];
 
 export type ServiceIcon =

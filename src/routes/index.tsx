@@ -28,7 +28,6 @@ import {
   projects,
   reasons,
   services,
-  team,
   type Project,
   type ServiceIcon,
 } from "@/components/growlane/content";
@@ -258,9 +257,6 @@ function Home() {
                 growth. Our mission is to help businesses transform their ideas into professional
                 digital experiences.
               </p>
-              <a className="text-link" href="#team">
-                Meet the people behind the work <ArrowRight {...ICON} />
-              </a>
             </div>
             <div className="about-aside">
               <span className="aside-number">
@@ -440,50 +436,6 @@ function Home() {
           </div>
         </section>
 
-        <section className="team-section section" id="team">
-          <div className="gl-container">
-            <div className="team-heading">
-              <div className="section-intro">
-                <Eyebrow>The people behind the work</Eyebrow>
-                <h2>Meet the Experts Behind GrowLane Agency.</h2>
-                <p>
-                  A passionate team of professionals working together to help businesses build,
-                  improve, and grow their online presence.
-                </p>
-              </div>
-              <span className="team-heading-accent" aria-hidden="true">
-                GL<span>.</span>
-              </span>
-            </div>
-            <div className="team-grid">
-              {team.map((m, i) => (
-                <article className="team-card" key={m.role}>
-                  <div className={`team-portrait portrait-${i + 1}`}>
-                    <img
-                      className="team-photo"
-                      src={m.photo}
-                      alt={`${m.name}, ${m.role}`}
-                      loading="lazy"
-                      style={{ objectPosition: m.photoPosition }}
-                    />
-                  </div>
-                  <div className="team-card-copy">
-                    <span className="team-role">{m.role}</span>
-                    <h3>{m.name}</h3>
-                    <p>{m.text}</p>
-                    <span className="profile-link-placeholder">{m.note}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="team-closing">
-              <span className="closing-line" />
-              <p>Together, We Turn Ideas Into Successful Online Businesses.</p>
-              <span className="closing-line" />
-            </div>
-          </div>
-        </section>
-
         <section className="testimonial-section section" id="testimonials">
           <div className="gl-container testimonial-grid">
             <div className="testimonial-intro">
@@ -563,7 +515,6 @@ function Home() {
             <span className="footer-heading">Explore</span>
             <a href="#about">About us</a>
             <a href="#services">Our services</a>
-            <a href="#team">Our team</a>
             <a href="#work">Our portfolio</a>
             <a href="#contact">Contact us</a>
           </div>
